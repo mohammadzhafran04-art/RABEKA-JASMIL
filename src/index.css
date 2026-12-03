@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #040b06;
+    background-image:
+      radial-gradient(
+        ellipse 82% 52% at 52% 40%,
+        rgba(18, 66, 36, 0.24),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 46% 36% at 85% 82%,
+        rgba(212, 175, 55, 0.08),
+        transparent 64%
+      ),
+      linear-gradient(to right, rgba(48, 112, 68, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(48, 112, 68, 0.03) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      44px 44px,
+      44px 44px;
+    background-attachment: fixed;
+    color: #eef2eb;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hide native number spinners so custom tactical +/- buttons stay crisp */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/* Custom subtle scrollbar for Jasmani TNI AD dark slate UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273628;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3c523e;
+}
+
+/* Range input styling matching Hijau TNI AD & Emas Kartika tactical accent */
+input[type='range'].tactical-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #162018;
+  border-radius: 999px;
+  outline: none;
+  border: 1px solid #253427;
+}
+
+input[type='range'].tactical-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #76a03c;
+  border: 2.5px solid #d4af37;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(118, 160, 60, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].tactical-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.25);
+}
+
+input[type='range'].tactical-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #76a03c;
+  border: 2.5px solid #d4af37;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(118, 160, 60, 0.24);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes indo-beacon-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes indo-beacon-core {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes indo-arc-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes indo-base-ring {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.98;
+  }
+  75% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+@keyframes indo-base-core {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  45% {
+    opacity: 0.25;
+    transform: scale(0.78);
+  }
+}
+
+@keyframes indo-base-logo {
+  0%,
+  100% {
+    transform: scale(1.06);
+    filter: brightness(1.16) drop-shadow(0 0 10px rgba(255, 225, 105, 0.95));
+  }
+  50% {
+    transform: scale(0.97);
+    filter: brightness(0.92) drop-shadow(0 0 3px rgba(212, 175, 55, 0.35));
+  }
+}
+
+.indo-beacon-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indo-beacon-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.indo-beacon-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indo-beacon-core 2.2s ease-in-out infinite;
+}
+
+.indo-base-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indo-base-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.indo-base-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indo-base-core 1.25s ease-in-out infinite;
+}
+
+.indo-base-logo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indo-base-logo 1.6s ease-in-out infinite;
+}
+
+.indo-arc-flow {
+  animation: indo-arc-flow 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indo-beacon-ring,
+  .indo-beacon-core,
+  .indo-base-ring,
+  .indo-base-core,
+  .indo-base-logo,
+  .indo-arc-flow {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

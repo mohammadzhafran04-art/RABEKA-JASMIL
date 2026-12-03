@@ -1,0 +1,8 @@
+{
+  "name": "Garjas TNI AD - Kalkulator & Tracker",
+  "description": "Aplikasi Kalkulator Nilai, Stopwatch Latihan, dan Tracker Progres Tes Kesegaran Jasmani (Garjas) TNI AD untuk Golongan I–V (usia 18–43 tahun).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
